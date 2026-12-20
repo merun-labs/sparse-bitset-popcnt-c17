@@ -1,0 +1,27 @@
+{
+  "title": "sparse-bitset-popcnt-c17: Multi-TU ISO C17 Bitwise Sparse Vector Primitives (SWAR, POPCNT, AVX2 vpshufb) with Z3 Proofs and 64-Byte Cache-Line Benchmarks (ZND-15)",
+  "upload_type": "software",
+  "description": "Reproducible ISO C17 and Z3 5.5.0 artifact accompanying ZND-15 ('Bitwise Operations on Binary Sparse Vectors: Formal Z3 Verification, Multi-TU SWAR/POPCNT/AVX2 Isolation, Cache-Line Alignment, and Sparsity Crossovers'). Proves 64-bit SWAR popcount, AVX2 vpshufb nibble-LUT 31-block uint8 accumulator safety, and inclusion-exclusion identities via Z3 5.5.0 (2 SAT + 3 UNSAT), enforces strict TU1/TU2 isolation via ISA Gate v1.2 across MSVC 19.50 and GCC 15.2.0, and provides dual-silicon bare-metal ABBA benchmarks (AMD Zen 2 + Intel Arrow Lake) covering L1D-to-L2 sweeps, +48 B cache-line split penalties, sparsity crossover curves, and fused single-pass Jaccard counts.",
+  "creators": [
+    {
+      "name": "Morbeck, R.",
+      "affiliation": "Merun Labs, Brasília, DF, Brazil",
+      "orcid": "0009-0009-8291-4263"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "bitset",
+    "popcount",
+    "SWAR",
+    "AVX2",
+    "vpshufb",
+    "cache-line alignment",
+    "multi-TU isolation",
+    "Z3 SMT",
+    "ISO C17",
+    "ABBA benchmarking"
+  ],
+  "version": "1.0.0",
+  "access_right": "open"
+}

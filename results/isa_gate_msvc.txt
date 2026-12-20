@@ -1,0 +1,21 @@
+=== ISA GATE v1.2 AUDIT: tu1_msvc.asm ===
+Function                       |  Ins | Bytes | FP | FMA | DIV | CHK | ABI | EVEX | Gate
+bitset_and_popcnt_skip_swar    |   43 |   181 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_and_popcnt_swar         |   89 |   318 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_jaccard_counts_swar     |   71 |   263 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_popcnt64_swar           |   20 |    93 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_probe_cpu_caps          |   35 |   111 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_xor_popcnt_swar         |   89 |   318 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ISA_GATE_SUMMARY file=tu1_msvc.asm funcs=6 pass=6 block=0 elapsed_ms=2.45
+=== ISA GATE v1.2 AUDIT: tu2_msvc.asm ===
+Function                       |  Ins | Bytes | FP | FMA | DIV | CHK | ABI | EVEX | Gate
+avx2_popcnt_byte_vec           |    9 |    41 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_and_popcnt_avx2         |  215 |  1027 |  0 |   0 |   0 |   0 |  20 |    0 | PASS
+bitset_and_popcnt_hw           |   76 |   271 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_jaccard_counts_avx2     |  289 |  1240 |  0 |   0 |   0 |   0 |  14 |    0 | PASS
+bitset_or_popcnt_avx2          |  215 |  1027 |  0 |   0 |   0 |   0 |  20 |    0 | PASS
+bitset_xor_popcnt_avx2         |  215 |  1027 |  0 |   0 |   0 |   0 |  20 |    0 | PASS
+hsum_epi64                     |    5 |    19 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+hw_popcnt64                    |    2 |     9 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+popcnt_tail_bytes              |   66 |   198 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ISA_GATE_SUMMARY file=tu2_msvc.asm funcs=9 pass=9 block=0 elapsed_ms=7.02

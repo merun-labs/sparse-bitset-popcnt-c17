@@ -1,0 +1,18 @@
+=== ISA GATE v1.2 AUDIT: tu1_gcc.asm ===
+Function                       |  Ins | Bytes | FP | FMA | DIV | CHK | ABI | EVEX | Gate
+bitset_probe_cpu_caps          |   44 |   121 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_popcnt64_swar           |   22 |    98 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_and_popcnt_swar         |   46 |   169 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_and_popcnt_skip_swar    |   46 |   169 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_xor_popcnt_swar         |   46 |   169 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_jaccard_counts_swar     |   76 |   266 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ISA_GATE_SUMMARY file=tu1_gcc.asm funcs=6 pass=6 block=0 elapsed_ms=0.55
+=== ISA GATE v1.2 AUDIT: tu2_gcc.asm ===
+Function                       |  Ins | Bytes | FP | FMA | DIV | CHK | ABI | EVEX | Gate
+bitset_and_popcnt_hw           |   63 |   205 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_and_popcnt_avx2         |  133 |   626 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_or_popcnt_avx2          |  135 |   642 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_xor_popcnt_avx2         |  135 |   642 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+bitset_jaccard_counts_avx2     |  212 |   928 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+ISA_GATE_SUMMARY file=tu2_gcc.asm funcs=5 pass=5 block=0 elapsed_ms=1.30
+TU1_VEX_POPCNT_COUNT=0

@@ -1,0 +1,8 @@
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+bitset_bench
+__pycache__/
+*.pyc
