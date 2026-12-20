@@ -11,6 +11,7 @@ version: "1.0.0"
 date-released: "2026-12-20"
 license: MIT
 repository-code: "https://github.com/merun-labs/sparse-bitset-popcnt-c17"
+doi: "10.5281/zenodo.25451755"
 keywords:
   - bitset
   - popcount

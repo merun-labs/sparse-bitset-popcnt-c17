@@ -3,6 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Standard: ISO C17](https://img.shields.io/badge/Standard-ISO%20C17-informational.svg)]()
 [![Z3: 5.5.0](https://img.shields.io/badge/Z3-2%20SAT%20%2B%203%20UNSAT-brightgreen.svg)]()
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8291--4263-A6CE39.svg)](https://orcid.org/0009-0009-8291-4263)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25451755.svg)](https://doi.org/10.5281/zenodo.25451755)
 
 Zero-dependency Multi-TU ISO C17 library and Z3 5.5.0 formal verification artifact accompanying **ZND-15**:
 
