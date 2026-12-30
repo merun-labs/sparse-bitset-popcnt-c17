@@ -197,7 +197,7 @@ static void report_abba_bw(const char *tag, const double *ta, const double *tb,
                            size_t r, double total_bytes_per_run) {
     double ratios[32], sa[32], sb[32], sr[32];
     size_t i;
-    double med_a, med_b, med_r, q25, q75, riqr;
+    double med_a, med_b, med_r, q25, q75, p95_b, p99_b, max_b, riqr;
 
     for (i = 0u; i < r; ++i) {
         ratios[i] = ta[i] / tb[i];
@@ -212,12 +212,16 @@ static void report_abba_bw(const char *tag, const double *ta, const double *tb,
     med_r = quantile_sorted(sr, r, 0.5);
     q25 = quantile_sorted(sr, r, 0.25);
     q75 = quantile_sorted(sr, r, 0.75);
+    p95_b = quantile_sorted(sb, r, 0.95);
+    p99_b = quantile_sorted(sb, r, 0.99);
+    max_b = sb[r - 1u];
     riqr = (med_r > 0.0) ? ((q75 - q25) / med_r * 100.0) : 999.0;
 
-    printf("ABBA_%s | pairs=%zu | base_ms=%.3f (%.2f GB/s) | cand_ms=%.3f (%.2f GB/s) | speedup=%.4fx | rIQR=%.2f%% | gate=%s\n",
+    printf("ABBA_%s | pairs=%zu | base_ms=%.3f (%.2f GB/s) | cand_ms=%.3f (%.2f GB/s) | p95=%.3f p99=%.3f max=%.3f ms | speedup=%.4fx | rIQR=%.2f%% | gate=%s\n",
            tag, r,
            med_a * 1e-6, total_bytes_per_run / med_a,
            med_b * 1e-6, total_bytes_per_run / med_b,
+           p95_b * 1e-6, p99_b * 1e-6, max_b * 1e-6,
            med_r, riqr, (riqr <= 5.0) ? "PASS" : "WARN");
     printf("PAIR_RATIOS_%s =", tag);
     for (i = 0u; i < r; ++i) printf(" %.5f", ratios[i]);
@@ -302,26 +306,28 @@ static void run_layer1_and_layer2(BitsetCpuCaps caps) {
             snprintf(tag, sizeof(tag), "SWAR_VS_AVX2_D%zu", bits);
             report_abba_bw(tag, ta, tb, R, total_bytes);
 
-            /* 1C: HW POPCNT vs AVX2 vpshufb */
+            /* 1C: HW POPCNT vs AVX2 vpshufb (4x reps keeps window >= 1.0 ms on fast cores) */
             if (caps.has_popcnt) {
+                size_t reps_ha = reps * 4u;
+                double bytes_ha = (double)(2u * n_bytes) * (double)reps_ha;
                 for (p = 0u; p < R; ++p) {
                     double t0, t1, t2, t3, t4;
                     uint64_t acc = 0u;
                     t0 = now_ns();
-                    for (k = 0u; k < reps; ++k) acc += bitset_and_popcnt_hw((const uint64_t *)a0, (const uint64_t *)b0, n_words);
+                    for (k = 0u; k < reps_ha; ++k) acc += bitset_and_popcnt_hw((const uint64_t *)a0, (const uint64_t *)b0, n_words);
                     t1 = now_ns();
-                    for (k = 0u; k < reps; ++k) acc += bitset_and_popcnt_avx2(a0, b0, n_bytes);
+                    for (k = 0u; k < reps_ha; ++k) acc += bitset_and_popcnt_avx2(a0, b0, n_bytes);
                     t2 = now_ns();
-                    for (k = 0u; k < reps; ++k) acc += bitset_and_popcnt_avx2(a0, b0, n_bytes);
+                    for (k = 0u; k < reps_ha; ++k) acc += bitset_and_popcnt_avx2(a0, b0, n_bytes);
                     t3 = now_ns();
-                    for (k = 0u; k < reps; ++k) acc += bitset_and_popcnt_hw((const uint64_t *)a0, (const uint64_t *)b0, n_words);
+                    for (k = 0u; k < reps_ha; ++k) acc += bitset_and_popcnt_hw((const uint64_t *)a0, (const uint64_t *)b0, n_words);
                     t4 = now_ns();
                     g_sink ^= acc;
                     ta[p] = 0.5 * ((t1 - t0) + (t4 - t3));
                     tb[p] = 0.5 * ((t2 - t1) + (t3 - t2));
                 }
                 snprintf(tag, sizeof(tag), "HW_VS_AVX2_D%zu", bits);
-                report_abba_bw(tag, ta, tb, R, total_bytes);
+                report_abba_bw(tag, ta, tb, R, bytes_ha);
             }
 
             /* Layer 2: 64-Byte Cache-Line Alignment Penalty (+48 B split vs +0 B aligned) */
@@ -486,7 +492,7 @@ int main(void) {
     BitsetCpuCaps caps = bitset_probe_cpu_caps();
     int fail = 0;
 
-    printf("=== ZND-15 sparse-bitset-popcnt-c17 (v1.0.0) ===\n");
+    printf("=== ZND-15 sparse-bitset-popcnt-c17 (v1.1.0) ===\n");
     printf("AFFINITY | core2_pinned=%d | has_popcnt=%d | has_avx2=%d\n",
            pinned, caps.has_popcnt, caps.has_avx2);
 
